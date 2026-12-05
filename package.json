@@ -30,7 +30,7 @@
   "dependencies": {
     "@varlock/cloudflare-integration": "^1.6.4",
     "dexie": "^4.4.4",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.0",
     "fast-xml-parser": "^5.12.1",
     "lucide-react": "^1.72.0",
     "react": "^19.2.8",
