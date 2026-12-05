@@ -34,9 +34,18 @@ jobs:
         with:
           fetch-depth: 0
 
+      # Install the project's dependencies so the action runs the react-doctor
+      # version locked in package-lock.json. With `version` left at its default
+      # ("latest"), the action uses node_modules/.bin/react-doctor when it
+      # exists, so Dependabot's npm updates keep CI and local runs in step.
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .node-version
+
+      - run: npm ci --ignore-scripts
+
       - uses: millionco/react-doctor@v2.4.0
         with:
-          version: "0.9.14"
           scope: full
         # Advisory by default: React Doctor reports findings on every PR — a
         # sticky summary comment, inline review comments, and a commit status
@@ -49,6 +58,6 @@ jobs:
         #   comment: false           # Disable the sticky PR summary comment
         #   review-comments: false   # Disable inline review comments on changed lines
         #   commit-status: false     # Disable the commit status (score + counts, links to the run)
-        #   version: "0.9.14"        # Keep the CLI pinned to a version verified by this repository
+        #   version: "0.9.14"        # Leave unset: a pin overrides the installed react-doctor and drifts from package.json
         #   directory: apps/web      # Scan a sub-directory (default: ".")
         #   project: "web,admin"     # In a monorepo, scan specific workspace project(s)
