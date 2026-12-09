@@ -38,7 +38,7 @@ jobs:
       # version locked in package-lock.json. With `version` left at its default
       # ("latest"), the action uses node_modules/.bin/react-doctor when it
       # exists, so Dependabot's npm updates keep CI and local runs in step.
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .node-version
 
